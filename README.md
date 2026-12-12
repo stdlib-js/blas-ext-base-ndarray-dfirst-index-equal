@@ -41,38 +41,32 @@ limitations under the License.
 
 <!-- /.intro -->
 
+<section class="installation">
 
+## Installation
+
+```bash
+npm install @stdlib/blas-ext-base-ndarray-dfirst-index-equal
+```
+
+Alternatively,
+
+-   To load the package in a website via a `script` tag without installation and bundlers, use the [ES Module][es-module] available on the [`esm`][esm-url] branch (see [README][esm-readme]).
+-   If you are using Deno, visit the [`deno`][deno-url] branch (see [README][deno-readme] for usage intructions).
+-   For use in Observable, or in browser/node environments, use the [Universal Module Definition (UMD)][umd] build available on the [`umd`][umd-url] branch (see [README][umd-readme]).
+
+The [branches.md][branches-url] file summarizes the available branches and displays a diagram illustrating their relationships.
+
+To view installation and usage instructions specific to each branch build, be sure to explicitly navigate to the respective README files on each branch, as linked to above.
+
+</section>
 
 <section class="usage">
 
 ## Usage
 
-To use in Observable,
-
 ```javascript
-dfirstIndexEqual = require( 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-ext-base-ndarray-dfirst-index-equal@umd/browser.js' )
-```
-
-To vendor stdlib functionality and avoid installing dependency trees for Node.js, you can use the UMD server build:
-
-```javascript
-var dfirstIndexEqual = require( 'path/to/vendor/umd/blas-ext-base-ndarray-dfirst-index-equal/index.js' )
-```
-
-To include the bundle in a webpage,
-
-```html
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/blas-ext-base-ndarray-dfirst-index-equal@umd/browser.js"></script>
-```
-
-If no recognized module system is present, access bundle contents via the global scope:
-
-```html
-<script type="text/javascript">
-(function () {
-    window.dfirstIndexEqual;
-})();
-</script>
+var dfirstIndexEqual = require( '@stdlib/blas-ext-base-ndarray-dfirst-index-equal' );
 ```
 
 #### dfirstIndexEqual( arrays )
@@ -81,14 +75,12 @@ Returns the index of the first element in a one-dimensional double-precision flo
 
 ```javascript
 var Float64Vector = require( '@stdlib/ndarray-vector-float64' );
-var scalar2ndarray = require( '@stdlib/ndarray-from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray-tensor0d-generic' );
 
 var x = new Float64Vector( [ 1.0, 2.0, 3.0, 4.0 ] );
 var y = new Float64Vector( [ 0.0, 0.0, 3.0, 0.0 ] );
 
-var fromIndex = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
+var fromIndex = new GenericTensor0D( 0 );
 
 var idx = dfirstIndexEqual( [ x, y, fromIndex ] );
 // returns 2
@@ -106,14 +98,12 @@ If the function is unable to find an element in the first one-dimensional input 
 
 ```javascript
 var Float64Vector = require( '@stdlib/ndarray-vector-float64' );
-var scalar2ndarray = require( '@stdlib/ndarray-from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray-tensor0d-generic' );
 
 var x = new Float64Vector( [ 1.0, 2.0, 3.0, 4.0 ] );
 var y = new Float64Vector( [ 5.0, 6.0, 7.0, 8.0 ] );
 
-var fromIndex = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
+var fromIndex = new GenericTensor0D( 0 );
 
 var idx = dfirstIndexEqual( [ x, y, fromIndex ] );
 // returns -1
@@ -140,17 +130,12 @@ var idx = dfirstIndexEqual( [ x, y, fromIndex ] );
 
 <!-- eslint no-undef: "error" -->
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<body>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/random-discrete-uniform@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-from-scalar@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-to-array@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-ndarraylike2scalar@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/blas-ext-base-ndarray-dfirst-index-equal@umd/browser.js"></script>
-<script type="text/javascript">
-(function () {
+```javascript
+var discreteUniform = require( '@stdlib/random-discrete-uniform' );
+var GenericTensor0D = require( '@stdlib/ndarray-tensor0d-generic' );
+var ndarray2array = require( '@stdlib/ndarray-to-array' );
+var ndarraylike2scalar = require( '@stdlib/ndarray-ndarraylike2scalar' );
+var dfirstIndexEqual = require( '@stdlib/blas-ext-base-ndarray-dfirst-index-equal' );
 
 var opts = {
     'dtype': 'float64'
@@ -161,18 +146,11 @@ console.log( ndarray2array( x ) );
 var y = discreteUniform( [ 10 ], 0, 10, opts );
 console.log( ndarray2array( y ) );
 
-var fromIndex = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
+var fromIndex = new GenericTensor0D( 0 );
 console.log( 'From Index:', ndarraylike2scalar( fromIndex ) );
 
 var idx = dfirstIndexEqual( [ x, y, fromIndex ] );
 console.log( idx );
-
-})();
-</script>
-</body>
-</html>
 ```
 
 </section>
@@ -205,6 +183,11 @@ For more information on the project, filing bug reports and feature requests, an
 [![Chat][chat-image]][chat-url]
 
 ---
+
+## License
+
+See [LICENSE][stdlib-license].
+
 
 ## Copyright
 
@@ -251,6 +234,8 @@ Copyright &copy; 2016-2026. The Stdlib [Authors][stdlib-authors].
 [esm-url]: https://github.com/stdlib-js/blas-ext-base-ndarray-dfirst-index-equal/tree/esm
 [esm-readme]: https://github.com/stdlib-js/blas-ext-base-ndarray-dfirst-index-equal/blob/esm/README.md
 [branches-url]: https://github.com/stdlib-js/blas-ext-base-ndarray-dfirst-index-equal/blob/main/branches.md
+
+[stdlib-license]: https://raw.githubusercontent.com/stdlib-js/blas-ext-base-ndarray-dfirst-index-equal/main/LICENSE
 
 </section>
 
